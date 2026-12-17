@@ -1,0 +1,218 @@
+/* english-learning course stylesheet — shared by all lessons and reference docs.
+   Warm paper, Tufte-ish serif, print-friendly. No external dependencies. */
+
+:root {
+  --paper: #f8f6f1;
+  --ink: #23211c;
+  --ink-soft: #5c584e;
+  --rule: #d8d3c8;
+  --accent: #1a5c54;
+  --ok-ink: #1b5e20;
+  --ok-bg: #e7f2e4;
+  --ok-line: #a5c9a0;
+  --retry-ink: #8a5a00;
+  --retry-bg: #fdf3dd;
+  --retry-line: #e0c273;
+  --reveal-ink: #a02c2c;
+  --reveal-bg: #fdeaea;
+  --reveal-line: #e3aaaa;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+article.lesson, article.reference {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.kicker {
+  font-family: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 1rem; font-weight: 600; }
+h2 { font-size: 1.35rem; margin: 2.6rem 0 0.8rem; font-weight: 600; }
+h3 { font-size: 1.05rem; margin: 1.8rem 0 0.6rem; font-weight: 600; }
+
+.lede { font-size: 1.12rem; color: var(--ink-soft); font-style: italic; margin: 0 0 1.5rem; }
+
+p { margin: 0 0 1.1rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: #0f3f3a; }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+/* ---------- boxes ---------- */
+
+.note, .source-box, .ask-box, .register-box {
+  border-left: 3px solid var(--rule);
+  background: rgba(255,255,255,0.55);
+  padding: 0.9rem 1.1rem;
+  margin: 1.4rem 0;
+  border-radius: 0 6px 6px 0;
+}
+.source-box { border-left-color: var(--accent); }
+.ask-box { border-left-color: var(--retry-line); background: var(--retry-bg); }
+.register-box { border-left-color: var(--reveal-line); }
+
+.box-title {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft); margin: 0 0 0.35rem;
+}
+
+/* ---------- quiz ---------- */
+
+.quiz { margin: 2rem 0; }
+
+.quiz-banner {
+  background: var(--ok-bg); border: 1px solid var(--ok-line);
+  padding: 0.8rem 1rem; border-radius: 6px; margin-bottom: 1.5rem;
+}
+.quiz-banner p { margin: 0 0 0.6rem; }
+
+.quiz-list { margin: 0; padding: 0; list-style: none; }
+
+.quiz-item { padding: 1.1rem 0 0.9rem; border-bottom: 1px solid var(--rule); }
+.quiz-item:last-child { border-bottom: none; }
+
+.item-meta {
+  font-family: ui-sans-serif, sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: 0.35rem; display: flex; justify-content: space-between;
+}
+
+.quiz-prompt { margin: 0 0 0.5rem; }
+
+.gap-input {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 2px dotted var(--ink-soft);
+  padding: 0 0.25em;
+  margin: 0 0.15em;
+  text-align: center;
+  outline: none;
+}
+.gap-input:focus {
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent);
+  background: rgba(26,92,84,0.06);
+}
+.gap-input.needs-fill { border-bottom-color: var(--reveal-ink); background: var(--reveal-bg); }
+.quiz-item.resolved .gap-input { border-bottom-style: solid; border-bottom-color: var(--ok-line); background: var(--ok-bg); }
+.quiz-item.was-wrong.resolved .gap-input { border-bottom-color: var(--retry-line); background: var(--retry-bg); }
+
+.feedback { font-size: 0.95rem; }
+.feedback p { margin: 0.2rem 0; }
+.feedback.ok { color: var(--ok-ink); }
+.feedback.retry {
+  color: var(--retry-ink); background: var(--retry-bg);
+  border-left: 3px solid var(--retry-line);
+  padding: 0.5rem 0.8rem; border-radius: 0 4px 4px 0;
+}
+.feedback.reveal {
+  color: var(--reveal-ink); background: var(--reveal-bg);
+  border-left: 3px solid var(--reveal-line);
+  padding: 0.5rem 0.8rem; border-radius: 0 4px 4px 0;
+}
+
+.show-answer-btn {
+  font-family: ui-sans-serif, sans-serif; font-size: 0.8rem;
+  background: none; border: 1px solid currentColor; color: inherit;
+  border-radius: 4px; padding: 0.15rem 0.6rem; cursor: pointer; margin-top: 0.4rem;
+}
+
+.open-prompt {
+  width: 100%; font: inherit; padding: 0.6rem;
+  border: 1px solid var(--rule); border-radius: 6px;
+  background: rgba(255,255,255,0.7); min-height: 5rem; resize: vertical;
+}
+.open-checklist li { margin: 0.2rem 0; }
+blockquote.model {
+  margin: 0.6rem 0 0.8rem; padding: 0.5rem 1rem;
+  border-left: 3px solid var(--accent); background: rgba(255,255,255,0.6);
+  font-style: italic; border-radius: 0 6px 6px 0;
+}
+
+.quiz-actions { margin: 1.6rem 0; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+button.primary {
+  font-family: ui-sans-serif, sans-serif; font-size: 0.95rem;
+  background: var(--accent); color: #fff; border: none;
+  padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer;
+}
+button.primary:hover { background: #12463f; }
+
+button.secondary {
+  font-family: ui-sans-serif, sans-serif; font-size: 0.9rem;
+  background: none; color: var(--accent); border: 1px solid var(--accent);
+  padding: 0.55rem 1.1rem; border-radius: 6px; cursor: pointer;
+}
+button.secondary:hover { background: rgba(26,92,84,0.08); }
+
+/* ---------- results ---------- */
+
+.results { border-top: 2px solid var(--rule); padding-top: 1.2rem; margin-top: 2rem; }
+
+.area-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.7rem; margin: 1rem 0;
+}
+.area-card {
+  border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.6rem 0.8rem; background: rgba(255,255,255,0.6);
+}
+.area-card .area-name {
+  font-family: ui-sans-serif, sans-serif; font-size: 0.78rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.area-card .area-score { font-size: 1.25rem; }
+.area-card.priority { border-color: var(--retry-line); background: var(--retry-bg); }
+
+.cite { font-size: 0.8rem; font-family: ui-sans-serif, sans-serif; color: var(--ink-soft); }
+
+/* ---------- tables & footer nav ---------- */
+
+table.map { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+table.map th, table.map td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); }
+table.map th { font-family: ui-sans-serif, sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+tr.goal { background: var(--ok-bg); }
+tr.you { background: var(--retry-bg); }
+
+.lesson-nav {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-family: ui-sans-serif, sans-serif; font-size: 0.9rem;
+  margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule);
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  article.lesson, article.reference { max-width: none; padding: 0; }
+  .no-print, .quiz-actions, .show-answer-btn { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .area-card, .note, .source-box, .ask-box, .register-box, .quiz-banner { background: none; }
+}

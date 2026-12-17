@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pre-commit hook: run the workspace checks before every commit.
+exec "$(dirname "$0")/../check.sh"
